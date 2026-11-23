@@ -51,6 +51,7 @@
     "@angular/cli": "^21.2.10",
     "@angular/compiler-cli": "^21.2.12",
     "@eslint/js": "^10.0.1",
+    "@keycloakify/email-native": "^260007.0.0",
     "@nx/angular": "^22.7.5",
     "@nx/vite": "^22.7.5",
     "@storybook/angular": "^10.4.2",
@@ -83,5 +84,9 @@
   },
   "engines": {
     "node": ">=24.0.0"
+  },
+  "allowScripts": {
+    "esbuild@0.28.0": true,
+    "nx@22.7.5": true
   }
 }
