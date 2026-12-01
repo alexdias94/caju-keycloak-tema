@@ -1,14 +1,35 @@
+<#--
+  WARNING: Before modifying this file, run the following command:
+  
+  $ npx keycloakify own --path "email/html/template.ftl"
+  
+  This file is provided by @keycloakify/email-native version 260007.0.0.
+  It was copied into your repository by the postinstall script: `keycloakify sync-extensions`.
+-->
 <#macro emailLayout previewText="">
-<#assign clientId = ((client.clientId)!((authenticationSession.client.clientId)!""))?lower_case />
-<#assign isCaju = clientId?contains("caju") />
+<#assign spiClientId = (clientId!"")?string />
+<#if isCaju?? && isCaju?is_boolean>
+  <#assign resolvedIsCaju = isCaju />
+<#elseif isCaju?? && isCaju?is_string && isCaju?has_content>
+  <#assign resolvedIsCaju = (isCaju?lower_case == "true") />
+<#else>
+  <#assign resolvedIsCaju = false />
+</#if>
 
-<#assign faixaTopoBg = isCaju?then("#CFB163", "#C59B27") />
-<#assign linkCor = isCaju?then("#755E24", "#2E3D52") />
-<#assign assinaturaNome = isCaju?then("Equipe CAJU", "Equipe Educa") />
-<#assign avisoRodape = isCaju?then(
+<#global clientIdOrigem = spiClientId />
+<#global isCaju = resolvedIsCaju />
+<#global sistemaNome = ((sistemaNome!"")?has_content)?then((sistemaNome!"")?string, resolvedIsCaju?then("CAJU", "Educa")) />
+
+<#global faixaTopoBg = isCaju?then("#CFB163", "#2A4B7C") />
+<#global linkCor = isCaju?then("#755E24", "#2A4B7C") />
+<#global botaoBg = isCaju?then("#D2B15F", "#2A4B7C") />
+<#global botaoTextoCor = isCaju?then("#1D2C40", "#FFFFFF") />
+<#global assinaturaNome = isCaju?then("Equipe CAJU", "Equipe Educa") />
+<#global avisoRodape = isCaju?then(
   "Mensagem automática do Portal CAJU. Não responda a este e-mail; para falar com a equipe, use o portal ou o endereço acima.",
   "Mensagem automática da plataforma Educa / Enfam. Não responda a este e-mail."
 ) />
+
 <!doctype html>
 <html lang="${locale!'pt-BR'}" xmlns="http://www.w3.org/1999/xhtml">
 <head>
@@ -44,14 +65,14 @@
           <!-- cabeçalho: logo da CAJU em destaque -->
           <tr>
             <td align="center" style="padding:32px 40px 24px;border-bottom:1px solid #EBECEF;">
-              <img src="${url.resourcesUrl}/imagens/caju.png" width="217" height="80" alt="CAJU – Central de Atendimento aos Juízes Federais e Estaduais" style="display:block;border:0;width:217px;height:80px;font-family:Montserrat, 'Segoe UI', Arial, Helvetica, sans-serif;font-size:18px;font-weight:700;color:#31415A;">
+              <img src="https://imagem.enfam.jus.br/caju.png" width="217" height="80" alt="CAJU – Central de Atendimento aos Juízes Federais e Estaduais" style="display:block;border:0;width:217px;height:80px;font-family:Montserrat, 'Segoe UI', Arial, Helvetica, sans-serif;font-size:18px;font-weight:700;color:#31415A;">
             </td>
           </tr>
         <#else>
           <!-- cabeçalho: logo do Educa -->
           <tr>
             <td align="center" style="padding:32px 40px 24px;border-bottom:1px solid #EBECEF;">
-              <img src="${url.resourcesUrl}/imagens/educa_logo.png" width="210" alt="Educa" style="display:block;border:0;max-width:210px;width:210px;height:auto;font-family:Montserrat, 'Segoe UI', Arial, Helvetica, sans-serif;font-size:18px;font-weight:700;color:#2E3D52;">
+              <img src="https://imagem.enfam.jus.br/educa_logo.png" width="210" alt="Educa" style="display:block;border:0;max-width:210px;width:210px;height:auto;font-family:Montserrat, 'Segoe UI', Arial, Helvetica, sans-serif;font-size:18px;font-weight:700;color:#2E3D52;">
             </td>
           </tr>
         </#if>
@@ -73,9 +94,9 @@
               <p style="margin:0 0 16px;font-family:Montserrat, 'Segoe UI', Arial, Helvetica, sans-serif;font-size:11px;line-height:16px;letter-spacing:1px;text-transform:uppercase;color:#D7D8DC;">Plataforma mantida por</p>
               <table role="presentation" cellpadding="0" cellspacing="0" border="0">
                 <tr>
-                  <td valign="middle" style="padding:0 14px;"><img src="${url.resourcesUrl}/imagens/stj-branca.png" width="85" height="32" alt="STJ – Superior Tribunal de Justiça" style="display:block;border:0;width:85px;height:32px;font-family:Montserrat, 'Segoe UI', Arial, Helvetica, sans-serif;font-size:12px;color:#FFFFFF;"></td>
-                  <td valign="middle" style="padding:0 14px;"><img src="${url.resourcesUrl}/imagens/enfam-branca.png" width="52" height="43" alt="Enfam – Escola Nacional de Formação e Aperfeiçoamento de Magistrados" style="display:block;border:0;width:52px;height:43px;font-family:Montserrat, 'Segoe UI', Arial, Helvetica, sans-serif;font-size:12px;color:#FFFFFF;"></td>
-                  <td valign="middle" style="padding:0 14px;"><img src="${url.resourcesUrl}/imagens/justica-federal-branca.png" width="131" height="23" alt="Justiça Federal – Conselho da Justiça Federal" style="display:block;border:0;width:131px;height:23px;font-family:Montserrat, 'Segoe UI', Arial, Helvetica, sans-serif;font-size:12px;color:#FFFFFF;"></td>
+                  <td valign="middle" style="padding:0 14px;"><img src="https://imagem.enfam.jus.br/stj-branca.svg" width="85" height="32" alt="STJ – Superior Tribunal de Justiça" style="display:block;border:0;width:85px;height:32px;font-family:Montserrat, 'Segoe UI', Arial, Helvetica, sans-serif;font-size:12px;color:#FFFFFF;"></td>
+                  <td valign="middle" style="padding:0 14px;"><img src="https://imagem.enfam.jus.br/enfam-branca.png" width="52" height="43" alt="Enfam – Escola Nacional de Formação e Aperfeiçoamento de Magistrados" style="display:block;border:0;width:52px;height:43px;"></td>
+                  <td valign="middle" style="padding:0 14px;"><img src="https://imagem.enfam.jus.br/justica-federal-branca.png" width="131" height="23" alt="Justiça Federal – Conselho da Justiça Federal" style="display:block;border:0;width:131px;height:23px;"></td>
                 </tr>
               </table>
             </td>
@@ -92,7 +113,7 @@
           <!-- rodapé Educa (ajustável conforme o HTML e demais imagens do Educa) -->
           <tr>
             <td class="rodape" bgcolor="#F8F9FA" style="background:#F8F9FA;padding:24px 32px;border-top:1px solid #EBECEF;" align="center">
-              <img src="${url.resourcesUrl}/imagens/logo-aet.png" width="520" alt="Assessoria Especial de Tecnologia - tecnologia@enfam.jus.br - (61) 3319-7313" style="display:block;border:0;max-width:100%;width:520px;height:auto;font-family:Montserrat, 'Segoe UI', Arial, Helvetica, sans-serif;font-size:11px;color:#2E3D52;">
+              <img src="https://imagem.enfam.jus.br/logo-aet.png" width="520" alt="Assessoria Especial de Tecnologia - tecnologia@enfam.jus.br - (61) 3319-7313" style="display:block;border:0;max-width:100%;width:520px;height:auto;font-family:Montserrat, 'Segoe UI', Arial, Helvetica, sans-serif;font-size:11px;color:#2E3D52;">
             </td>
           </tr>
         </#if>

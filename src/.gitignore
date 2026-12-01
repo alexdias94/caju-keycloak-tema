@@ -1,6 +1,8 @@
 # This file is managed by Keycloakify, do not edit it manually.
 
 # === Owned files start ===
+# email/html/executeActions.ftl
+# email/html/password-reset.ftl
 # email/html/template.ftl
 # === Owned files end =====
 
@@ -18,10 +20,8 @@
 /email/html/event-update_totp.ftl
 /email/html/event-user_disabled_by_permanent_lockout.ftl
 /email/html/event-user_disabled_by_temporary_lockout.ftl
-/email/html/executeActions.ftl
 /email/html/identity-provider-link.ftl
 /email/html/org-invite.ftl
-/email/html/password-reset.ftl
 /email/messages/messages_ar.properties
 /email/messages/messages_ca.properties
 /email/messages/messages_cs.properties

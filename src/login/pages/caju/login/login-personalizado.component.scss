@@ -2,7 +2,7 @@
   display: block;
   width: 100%;
   color: #18304b;
-  font-family: Arial, sans-serif;
+  font-family: Arial, Helvetica, sans-serif;
 }
 
 * {
@@ -13,44 +13,81 @@
   width: 100%;
   max-width: 440px;
   margin: auto;
-  padding: 36px 0;
+  padding: 20px 0;
   font-size: calc(1rem * var(--escala, 1));
 
   h1 {
-    margin: 0 0 4px;
-    font-size: 1.8em;
+    margin: 0 0 6px;
+    color: #18304b;
+    font-size: 1.85em;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+}
+
+.voltar-inicio {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 20px;
+  color: #cfb163;
+  font-size: 0.9em;
+  font-weight: 500;
+  text-decoration: none;
+
+  .seta-voltar {
+    color: #cfb163;
+    font-size: 1em;
+    line-height: 1;
+  }
+
+  .texto-voltar {
+    color: #cfb163;
+  }
+
+  &:hover {
+    .texto-voltar {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
   }
 }
 
 .apoio {
   margin: 0 0 24px;
   color: #66758a;
-  font-size: 0.9em;
-  line-height: 1.5;
+  font-size: 0.875em;
+  line-height: 1.45;
 }
 
 .formulario-login {
   display: grid;
-  gap: 18px;
+  gap: 16px;
 }
 
 .campo {
   label {
     display: block;
-    margin-bottom: 7px;
-    font-size: 0.9em;
+    margin-bottom: 6px;
+    color: #18304b;
+    font-size: 0.875em;
     font-weight: 600;
   }
 
   input {
     width: 100%;
-    min-height: 48px;
+    min-height: 46px;
     padding: 10px 12px;
-    border: 1px solid #aab4c1;
+    border: 1px solid #cbd2dc;
     border-radius: 8px;
     background: #fff;
     color: #18304b;
     font: inherit;
+    font-size: 0.9375em;
+
+    &::placeholder {
+      color: #9aa5b4;
+    }
 
     &:focus-visible {
       outline: 3px solid #266bb1;
@@ -74,10 +111,20 @@ a:focus-visible {
   justify-content: space-between;
   align-items: center;
   gap: 12px;
+  margin-bottom: 6px;
+
+  label {
+    margin-bottom: 0;
+  }
 
   a {
     color: #53647a;
-    font-size: 0.85em;
+    font-size: 0.8em;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
   }
 }
 
@@ -87,14 +134,14 @@ a:focus-visible {
   align-items: center;
 
   input {
-    padding-right: 3rem;
+    padding-right: 2.75rem;
   }
 }
 
 .mostrar-senha {
   position: absolute;
   top: 50%;
-  right: 0.6rem;
+  right: 0.5rem;
   display: grid;
   width: 2.25rem;
   height: 2.25rem;
@@ -102,36 +149,77 @@ a:focus-visible {
   place-items: center;
   transform: translateY(-50%);
   border: 0;
-  color: #18304b;
+  border-radius: 6px;
+  color: #42546b;
   background: transparent;
   cursor: pointer;
+
+  &:hover {
+    color: #18304b;
+  }
 }
 
 .lembrar {
   display: flex;
   align-items: center;
   gap: 8px;
+  margin-top: 2px;
   color: #53647a;
-  font-size: 0.9em;
+  font-size: 0.85em;
+  cursor: pointer;
+
+  input[type='checkbox'] {
+    width: 15px;
+    height: 15px;
+    margin: 0;
+    accent-color: #2b4c7e;
+    cursor: pointer;
+  }
 }
 
 .entrar {
-  min-height: 48px;
+  width: 100%;
+  min-height: 46px;
+  margin-top: 6px;
   border: 0;
   border-radius: 8px;
   color: #171717;
   background: #d2b35f;
   font: inherit;
+  font-size: 0.95em;
   font-weight: 700;
   cursor: pointer;
 
   &:hover {
-    background: #c6a64f;
+    background: #c5a54e;
   }
 
   &:disabled {
     cursor: wait;
     opacity: 0.7;
+  }
+}
+
+.cadastro-cta {
+  margin: 20px 0 0;
+  padding: 14px 16px;
+  border: 1px solid #ece0c1;
+  border-radius: 8px;
+  background: #f8f4ea;
+  color: #4b5563;
+  font-size: 0.875rem;
+  text-align: center;
+
+  a {
+    color: var(--link, #806426);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-thickness: 1px;
+
+    &:hover {
+      opacity: 0.85;
+    }
   }
 }
 
@@ -145,19 +233,35 @@ a:focus-visible {
 }
 
 .erro {
-  margin-top: -10px;
+  margin-top: -8px;
   color: #a32929;
-  font-size: 0.875em;
+  font-size: 0.85em;
   line-height: 1.4;
 }
 
 .rodape {
-  margin-top: 28px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin-top: 40px;
+  color: #66758a;
+  font-size: 0.825em;
   text-align: center;
-  font-size: 0.85em;
 
   a {
     color: #806426;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+  }
+
+  .separador {
+    color: #66758a;
   }
 }
 

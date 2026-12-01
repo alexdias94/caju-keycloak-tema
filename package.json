@@ -1,6 +1,6 @@
 {
   "name": "caju-theme",
-  "version": "0.0.3",
+  "version": "0.0.4",
   "type": "module",
   "description": "Angular + Vite Starter for Keycloakify 11",
   "repository": {
@@ -15,7 +15,8 @@
     "test": "ng test",
     "lint": "ng lint --fix",
     "storybook": "ng run keycloakify-starter-angular-vite:storybook",
-    "build-storybook": "ng run keycloakify-starter-angular-vite:build-storybook"
+    "build-storybook": "ng run keycloakify-starter-angular-vite:build-storybook",
+    "postinstall": "keycloakify sync-extensions"
   },
   "author": "u/luca-peruzzo, u/kathari00, u/garronej",
   "license": "MIT",
@@ -84,9 +85,5 @@
   },
   "engines": {
     "node": ">=24.0.0"
-  },
-  "allowScripts": {
-    "esbuild@0.28.0": true,
-    "nx@22.7.5": true
   }
 }

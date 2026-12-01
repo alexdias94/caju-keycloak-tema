@@ -3,6 +3,7 @@ import {
   Component,
   inject,
   signal,
+  computed
 } from '@angular/core';
 import { KC_LOGIN_CONTEXT } from '@keycloakify/angular/login/tokens/kc-context';
 import type { I18n } from '@keycloakify/angular/login/i18n';
@@ -24,7 +25,59 @@ export class LoginPersonalizadoComponent {
   protected readonly mostrarSenha = signal(false);
   protected readonly loginEnviado = signal(false);
 
+  private readonly origemFrontend = computed(() => {
+    if (typeof window === 'undefined') {
+      return '';
+    }
+
+    try {
+      const fontes = [
+        (this.kcContext.url as { loginUrl?: string } | undefined)?.loginUrl,
+        window.location.href,
+      ].filter((valor): valor is string => Boolean(valor));
+
+      for (const fonte of fontes) {
+        const url = new URL(fonte);
+        const redirectUri = url.searchParams.get('redirect_uri');
+
+        if (redirectUri) {
+          return new URL(redirectUri).origin;
+        }
+      }
+    } catch {
+      // Segue para os fallbacks se a URL não puder ser parseada
+    }
+
+    const clientUrl =
+      (this.kcContext.client as { baseUrl?: string; rootUrl?: string } | undefined)
+        ?.baseUrl ||
+      (this.kcContext.client as { baseUrl?: string; rootUrl?: string } | undefined)
+        ?.rootUrl;
+
+    if (clientUrl) {
+      try {
+        return new URL(clientUrl).origin;
+      } catch {
+        return clientUrl.replace(/\/+$/, '');
+      }
+    }
+
+    return window.location.origin;
+  });
+
+  /** Retorna para a raiz do sistema CAJU. */
+  protected readonly urlVoltarInicio = computed(() => `${this.origemFrontend()}/`);
+
+  /** Envia um parâmetro para o frontend identificar e redirecionar para /solicitar-cadastro. */
+  protected readonly urlPecaSeuCadastro = computed(
+    () => `${this.origemFrontend()}/?acao=solicitar-cadastro`,
+  );
+
   protected temErroDeCampo(): boolean {
     return !!this.kcContext.messagesPerField?.existsError('username', 'password');
   }
+
+  protected readonly urlPoliticaPrivacidade = computed(
+    () => `${this.origemFrontend()}/politica-de-privacidade`,
+  );
 }
