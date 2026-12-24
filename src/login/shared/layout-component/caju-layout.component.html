@@ -7,13 +7,8 @@
     <app-logos-orgaos class="orgaos" [reduzido]="true"></app-logos-orgaos>
 
     <div class="marca-conteudo">
-      <img
-        class="marca-caju"
-        [src]="urlPublica('marca/caju-branca.svg')"
-        alt="CAJU – Central de Atendimento ao Juiz Federal"
-        width="171"
-        height="63"
-      />
+      <img class="marca-caju" [src]="urlPublica('marca/caju-branca.svg')"
+        alt="CAJU – Central de Atendimento ao Juiz Federal" width="171" height="63" />
 
       <p class="sr-only">
         CAJU · Biblioteca jurídica. Central de Atendimento aos Juízes Federais e Estaduais,
@@ -24,6 +19,14 @@
 
   <section class="lado-form" aria-label="Conteúdo da autenticação">
     <nav class="controles-a11y" aria-label="Acessibilidade">
+      @if (ambiente(); as ambienteAtual) {
+      <span class="indicador-ambiente" role="status" [attr.aria-label]="'Ambiente: ' + ambienteAtual.rotulo">
+        <span class="indicador-ponto" aria-hidden="true"></span>
+        <span>Ambiente:</span>
+        <strong>{{ ambienteAtual.rotulo }}</strong>
+      </span>
+      }
+
       <button type="button" [attr.aria-pressed]="altoContraste()" (click)="alternarAltoContraste()">
         <i class="fa-solid fa-circle-half-stroke"></i>
         Alto contraste

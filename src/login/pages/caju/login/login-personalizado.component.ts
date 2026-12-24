@@ -77,7 +77,17 @@ export class LoginPersonalizadoComponent {
     return !!this.kcContext.messagesPerField?.existsError('username', 'password');
   }
 
-  protected readonly urlPoliticaPrivacidade = computed(
-    () => `${this.origemFrontend()}/politica-de-privacidade`,
-  );
+  readonly lembrarMePadrao = computed(() => {
+  const valor = this.kcContext.login?.rememberMe;
+  if (typeof valor === 'boolean') {
+    return valor;
+  }
+  if (valor === 'on' || valor === 'true') {
+    return true;
+  }
+  if (valor === 'off' || valor === 'false') {
+    return false;
+  }
+  return true;
+});
 }

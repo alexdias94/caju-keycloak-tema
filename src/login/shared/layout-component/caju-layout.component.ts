@@ -1,11 +1,9 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  input,
-  signal,
-} from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, input, signal } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
+import { PLATFORM_ID } from '@angular/core';
 import { CenaAsciiLoginComponent } from '../cena-ascii-login.component';
 import { LogosOrgaos } from './logos-orgaos';
+import { identificarAmbiente } from '../caju-ambiente';
 
 declare global {
   interface Window {
@@ -72,6 +70,8 @@ function carregarScriptVlibras(): Promise<void> {
 export class CajuLayoutComponent {
   /** Define se CAJU aparece gravado na haste ou destacado na lente. */
   readonly caju = input<PosicaoCaju>('lente');
+
+  readonly clientIdAmbiente = input<string | null>();
 
   protected readonly altoContraste = signal(false);
   protected readonly escalaFonte = signal(1);
@@ -142,4 +142,18 @@ export class CajuLayoutComponent {
   protected diminuirFonte(): void {
     this.escalaFonte.update((valor) => Math.max(0.875, valor - 0.125));
   }
+
+  protected readonly ambiente = computed(() => {
+    if (typeof window === 'undefined') {
+      return null;
+    }
+
+    return identificarAmbiente(
+      window.location.href,
+      this.clientIdAmbiente(),
+    );
+  });
 }
+
+
+

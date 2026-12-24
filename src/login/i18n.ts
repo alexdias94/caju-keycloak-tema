@@ -6,7 +6,7 @@ const { getI18n, ofTypeI18n } = i18nBuilder
   .withCustomTranslations({
     'pt-BR': {
       username: 'CPF, passaporte ou e-mail',
-      usernameOrEmail: 'CPF, passaporte ou e-mail',
+      usernameOrEmail: 'CPF, e-mail ou nickname',
       email: 'CPF, passaporte ou e-mail',
       backToLogin: 'Voltar para o login',
       otpTitle: '2º Fator de Autenticação',
@@ -20,10 +20,12 @@ const { getI18n, ofTypeI18n } = i18nBuilder
       otpValidate: 'Validar acesso',
       otpSending: 'Enviando…',
       otpResend: 'Solicitar novo código',
+      doForgotPassword: 'Esqueci minha senha',
+      doRegister: 'Solicitar cadastro',
     },
     en: {
       username: 'CPF, passport, or email',
-      usernameOrEmail: 'CPF, passport, or email',
+      usernameOrEmail: 'CPF, email or nickname',
       email: 'CPF, passport, or email',
       backToLogin: 'Back to login',
       otpTitle: 'Two-factor authentication',
@@ -37,10 +39,12 @@ const { getI18n, ofTypeI18n } = i18nBuilder
       otpValidate: 'Verify access',
       otpSending: 'Sending…',
       otpResend: 'Request a new code',
+      doForgotPassword: 'I forgot my password',
+      doRegister: 'Request registration',
     },
     es: {
       username: 'CPF, pasaporte o correo electrónico',
-      usernameOrEmail: 'CPF, pasaporte o correo electrónico',
+      usernameOrEmail: 'CPF, correo electrónico o nombre de usuario',
       email: 'CPF, pasaporte o correo electrónico',
       backToLogin: 'Volver al inicio de sesión',
       otpTitle: 'Segundo factor de autenticación',
@@ -54,6 +58,8 @@ const { getI18n, ofTypeI18n } = i18nBuilder
       otpValidate: 'Validar acceso',
       otpSending: 'Enviando…',
       otpResend: 'Solicitar un nuevo código',
+      doForgotPassword: 'Olvidé mi contraseña',
+      doRegister: 'Solicitar registro',
     },
   })
   .build();

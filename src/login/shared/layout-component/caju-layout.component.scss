@@ -198,6 +198,42 @@ a:focus-visible {
   outline-offset: 2px;
 }
 
+.indicador-ambiente {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 28px;
+  padding: 4px 10px;
+  border: 1px solid #8f6719;
+  border-radius: 999px;
+  background: #fff4d6;
+  color: #59400d;
+  font-size: 0.75rem;
+  white-space: nowrap;
+}
+
+.indicador-ambiente strong {
+  font-weight: 700;
+}
+
+.indicador-ponto {
+  width: 8px;
+  height: 8px;
+  flex: 0 0 8px;
+  border-radius: 50%;
+  background: #a87916;
+}
+
+.tela-autenticacao.alto-contraste .indicador-ambiente {
+  border-color: #ffd700;
+  background: #000;
+  color: #ffd700;
+}
+
+.tela-autenticacao.alto-contraste .indicador-ponto {
+  background: #ffd700;
+}
+
 @media (max-width: 900px) {
   .tela-autenticacao {
     grid-template-columns: 1fr;

@@ -1,4 +1,4 @@
-<app-layout-autenticacao>
+<app-layout-autenticacao [clientIdAmbiente]="kcContext.client?.clientId">
   <div class="formulario">
 
       <h1>{{ i18n.msgStr('updatePasswordTitle') }}</h1>
