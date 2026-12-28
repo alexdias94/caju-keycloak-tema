@@ -247,12 +247,20 @@ a:focus-visible {
 }
 
 .mensagem {
-  margin: 0 0 16px;
+  margin: 0;
   padding: 12px;
-  border: 1px solid #c9a5a5;
+  border: 1px solid #cbd2dc;
   border-radius: 6px;
-  color: #792d2d;
-  background: #fff5f5;
+  color: #18304b;
+  background: #f5f7fa;
+  font-size: 0.875em;
+  line-height: 1.4;
+
+  &--erro {
+    border-color: #b42318;
+    color: #a32929;
+    background: #fef3f2;
+  }
 }
 
 .erro {
@@ -301,6 +309,7 @@ a:focus-visible {
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   .formulario,
   .formulario *,
   .formulario *::before,

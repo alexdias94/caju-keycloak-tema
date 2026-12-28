@@ -6,11 +6,6 @@
     </a>
 
     <h1 style="padding-bottom: 10px;">{{ i18n.msgStr('doLogIn') }}</h1>
-    @if (kcContext.message) {
-    <div class="mensagem" role="status">
-      {{ kcContext.message.summary }}
-    </div>
-    }
 
     @if (kcContext.realm?.password) {
     <form class="formulario-login" method="post" [attr.action]="kcContext.url?.loginAction"
@@ -28,7 +23,8 @@
         </label>
         <input id="username" name="username" type="text" autocomplete="username"
           [value]="kcContext.login?.username || ''" [attr.autofocus]="''"
-          [attr.aria-invalid]="temErroDeCampo() ? 'true' : null" aria-describedby="erro-login" />
+          [attr.aria-invalid]="temErroDeCampo() ? 'true' : null"
+          [attr.aria-describedby]="temErroDeCampo() || kcContext.message ? 'mensagem-login' : null" />
       </div>
       }
 
@@ -45,7 +41,8 @@
         <div class="entrada-senha" style="position: relative;">
           <input id="password" name="password" [type]="mostrarSenha() ? 'text' : 'password'"
             autocomplete="current-password" [attr.aria-invalid]="temErroDeCampo() ? 'true' : null"
-            aria-describedby="erro-login" style="padding-right: 3rem;" />
+            [attr.aria-describedby]="temErroDeCampo() || kcContext.message ? 'mensagem-login' : null"
+            style="padding-right: 3rem;" />
           <button type="button" class="mostrar-senha" (click)="mostrarSenha.update((valor) => !valor)"
             [attr.aria-pressed]="mostrarSenha()" [attr.aria-label]="mostrarSenha() ? 'Ocultar senha' : 'Mostrar senha'"
             aria-controls="password"
@@ -56,18 +53,19 @@
         </div>
       </div>
 
-      @if (temErroDeCampo()) {
-      <div id="erro-login" class="erro" role="alert">
-        {{ kcContext.messagesPerField?.getFirstError('username', 'password') }}
-      </div>
-      }
-
       @if (kcContext.realm?.rememberMe && !kcContext.usernameHidden) {
       <label class="lembrar">
-        <input type="checkbox" name="rememberMe" 
-        [checked]="lembrarMePadrao()" />
+        <input type="checkbox" name="rememberMe" [checked]="lembrarMePadrao()" />
         {{ i18n.msgStr('rememberMe') }}
       </label>
+      }
+
+      @if (temErroDeCampo() || kcContext.message) {
+      <div id="mensagem-login" class="mensagem"
+        [class.mensagem--erro]="temErroDeCampo() || kcContext.message?.type === 'error'"
+        [attr.role]="temErroDeCampo() || kcContext.message?.type === 'error' ? 'alert' : 'status'">
+        {{ kcContext.messagesPerField?.getFirstError('username', 'password') || kcContext.message?.summary }}
+      </div>
       }
 
       <input type="hidden" name="credentialId" [value]="kcContext.auth?.selectedCredential || ''" />
@@ -85,8 +83,6 @@
         <span>{{ i18n.msgStr('doRegister') }}</span>
       </a>
     </div>
-
-
     } @else {
     <p class="mensagem">
       O acesso por senha não está habilitado para este fluxo do Keycloak.
