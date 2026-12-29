@@ -1,99 +1,6 @@
 import { i18nBuilder } from '@keycloakify/angular/login';
 import type { ThemeName } from '../kc.gen';
 
-const RESET_PASSWORD_TRANSLATIONS = {
-  'pt-BR': {
-    resetPasswordSubmit: 'Solicitar senha',
-  },
-  en: {
-    resetPasswordSubmit: 'Request password',
-  },
-  es: {
-    resetPasswordSubmit: 'Solicitar contraseña',
-  },
-} as const;
-
-const INFO_TRANSLATIONS = {
-  'pt-BR': {
-    accountUpdatedTitle: 'Senha atualizada',
-    accountUpdatedMessage:
-      'Sua senha foi atualizada com sucesso. Faça login novamente para acessar a CAJU.',
-    infoDefaultSubtitle:
-      'Confira as informações da sua conta antes de continuar.',
-    infoGoToLogin: 'Ir para o login',
-    backToApplication: 'Acessar o sistema',
-    infoRedirecting: 'Redirecionando para a tela de login…',
-    infoRedirectCountdown:
-      'Você será redirecionado para a tela de login em {{seconds}}s.',
-    'requiredAction.UPDATE_PASSWORD': 'Atualizar senha',
-    'requiredAction.CONFIGURE_TOTP': 'Configurar autenticador (OTP)',
-    'requiredAction.VERIFY_EMAIL': 'Verificar e-mail',
-    'requiredAction.UPDATE_PROFILE': 'Atualizar perfil',
-    updatePasswordSubtitle: 'Escolha uma nova senha para acessar a CAJU.',
-    passwordToggleShow: 'Mostrar senha',
-    passwordToggleHide: 'Ocultar senha',
-    passwordReqMinLength: 'No mínimo 8 caracteres',
-    passwordReqNumber: 'Pelo menos um número',
-    passwordReqUppercase: 'Pelo menos uma letra maiúscula',
-    passwordReqLowercase: 'Pelo menos uma letra minúscula',
-    passwordReqSpecial: 'Pelo menos um caractere especial',
-    passwordRequirementsError:
-      'A senha não atende a todos os requisitos. Confira os itens indicados e tente novamente.',
-  },
-  en: {
-    accountUpdatedTitle: 'Password updated',
-    accountUpdatedMessage:
-      'Your password has been updated successfully. Please sign in again to access CAJU.',
-    infoDefaultSubtitle:
-      'Review your account information before continuing.',
-    infoGoToLogin: 'Go to sign in',
-    backToApplication: 'Access the system',
-    infoRedirecting: 'Redirecting to sign in…',
-    infoRedirectCountdown:
-      'You will be redirected to sign in in {{seconds}}s.',
-    'requiredAction.UPDATE_PASSWORD': 'Update password',
-    'requiredAction.CONFIGURE_TOTP': 'Configure authenticator (OTP)',
-    'requiredAction.VERIFY_EMAIL': 'Verify email',
-    'requiredAction.UPDATE_PROFILE': 'Update profile',
-    updatePasswordSubtitle: 'Choose a new password to access CAJU.',
-    passwordToggleShow: 'Show password',
-    passwordToggleHide: 'Hide password',
-    passwordReqMinLength: 'At least 8 characters',
-    passwordReqNumber: 'At least one number',
-    passwordReqUppercase: 'At least one uppercase letter',
-    passwordReqLowercase: 'At least one lowercase letter',
-    passwordReqSpecial: 'At least one special character',
-    passwordRequirementsError:
-      'The password does not meet all requirements. Check the highlighted items and try again.',
-  },
-  es: {
-    accountUpdatedTitle: 'Contraseña actualizada',
-    accountUpdatedMessage:
-      'Tu contraseña se ha actualizado con éxito. Inicia sesión nuevamente para acceder a CAJU.',
-    infoDefaultSubtitle:
-      'Revisa la información de tu cuenta antes de continuar.',
-    infoGoToLogin: 'Ir al inicio de sesión',
-    backToApplication: 'Acceder al sistema',
-    infoRedirecting: 'Redirigiendo al inicio de sesión…',
-    infoRedirectCountdown:
-      'Serás redirigido al inicio de sesión en {{seconds}} s.',
-    'requiredAction.UPDATE_PASSWORD': 'Actualizar contraseña',
-    'requiredAction.CONFIGURE_TOTP': 'Configurar autenticador (OTP)',
-    'requiredAction.VERIFY_EMAIL': 'Verificar correo electrónico',
-    'requiredAction.UPDATE_PROFILE': 'Actualizar perfil',
-    updatePasswordSubtitle: 'Elige una nueva contraseña para acceder a CAJU.',
-    passwordToggleShow: 'Mostrar contraseña',
-    passwordToggleHide: 'Ocultar contraseña',
-    passwordReqMinLength: 'Al menos 8 caracteres',
-    passwordReqNumber: 'Al menos un número',
-    passwordReqUppercase: 'Al menos una letra mayúscula',
-    passwordReqLowercase: 'Al menos una letra minúscula',
-    passwordReqSpecial: 'Al menos un carácter especial',
-    passwordRequirementsError:
-      'La contraseña no cumple todos los requisitos. Revisa los elementos indicados e inténtalo de nuevo.',
-  },
-} as const;
-
 const { getI18n, ofTypeI18n } = i18nBuilder
   .withThemeName<ThemeName>()
   .withCustomTranslations({
@@ -108,8 +15,7 @@ const { getI18n, ofTypeI18n } = i18nBuilder
       otpCodeGroupLabel: 'Código de verificação',
       otpDigit: 'Dígito',
       otpOfSix: 'de 6',
-      otpIncompleteError:
-        'Digite os 6 dígitos do código recebido por e-mail.',
+      otpIncompleteError: 'Digite os 6 dígitos do código recebido por e-mail.',
       otpTrustDevice: 'Confiar neste computador por 8 horas',
       otpValidate: 'Validar acesso',
       otpSending: 'Enviando…',
@@ -118,8 +24,33 @@ const { getI18n, ofTypeI18n } = i18nBuilder
       doRegister: 'Solicitar cadastro',
       passwordConfirm: 'Confirmação da senha',
       doSubmit: 'Confirmar',
-      ...INFO_TRANSLATIONS['pt-BR'],
-      ...RESET_PASSWORD_TRANSLATIONS['pt-BR'],
+      accountUpdatedTitle: 'Senha atualizada',
+      accountUpdatedMessage:
+        'Sua senha foi atualizada com sucesso. Faça login novamente para acessar a CAJU.',
+      infoDefaultSubtitle:
+        'Confira as informações da sua conta antes de continuar.',
+      infoGoToLogin: 'Ir para o login',
+      backToApplication: 'Acessar o sistema',
+      infoRedirecting: 'Redirecionando para a tela de login…',
+      infoRedirectCountdown:
+        'Você será redirecionado para a tela de login em {{seconds}}s.',
+      'requiredAction.UPDATE_PASSWORD': 'Atualizar senha',
+      'requiredAction.CONFIGURE_TOTP': 'Configurar autenticador (OTP)',
+      'requiredAction.VERIFY_EMAIL': 'Verificar e-mail',
+      'requiredAction.UPDATE_PROFILE': 'Atualizar perfil',
+      updatePasswordSubtitle:
+        'Defina uma nova senha para a CAJU. Se lembrar da senha atual, você pode voltar ao login.',
+      updatePasswordBackToLogin: 'Voltar para o login',
+      passwordToggleShow: 'Mostrar senha',
+      passwordToggleHide: 'Ocultar senha',
+      passwordReqMinLength: 'No mínimo 8 caracteres',
+      passwordReqNumber: 'Pelo menos um número',
+      passwordReqUppercase: 'Pelo menos uma letra maiúscula',
+      passwordReqLowercase: 'Pelo menos uma letra minúscula',
+      passwordReqSpecial: 'Pelo menos um caractere especial',
+      passwordRequirementsError:
+        'A senha não atende a todos os requisitos. Confira os itens indicados e tente novamente.',
+      resetPasswordSubmit: 'Solicitar nova senha',
     },
     en: {
       username: 'CPF, passport, or email',
@@ -141,8 +72,33 @@ const { getI18n, ofTypeI18n } = i18nBuilder
       doRegister: 'Request registration',
       passwordConfirm: 'Password confirmation',
       doSubmit: 'Confirm',
-      ...INFO_TRANSLATIONS.en,
-      ...RESET_PASSWORD_TRANSLATIONS.en
+      accountUpdatedTitle: 'Password updated',
+      accountUpdatedMessage:
+        'Your password has been updated successfully. Please sign in again to access CAJU.',
+      infoDefaultSubtitle:
+        'Review your account information before continuing.',
+      infoGoToLogin: 'Go to sign in',
+      backToApplication: 'Access the system',
+      infoRedirecting: 'Redirecting to sign in…',
+      infoRedirectCountdown:
+        'You will be redirected to sign in in {{seconds}}s.',
+      'requiredAction.UPDATE_PASSWORD': 'Update password',
+      'requiredAction.CONFIGURE_TOTP': 'Configure authenticator (OTP)',
+      'requiredAction.VERIFY_EMAIL': 'Verify email',
+      'requiredAction.UPDATE_PROFILE': 'Update profile',
+      updatePasswordSubtitle:
+        'Set a new password for CAJU. If you remember your current password, you can return to sign in.',
+      updatePasswordBackToLogin: 'Back to sign in',
+      passwordToggleShow: 'Show password',
+      passwordToggleHide: 'Hide password',
+      passwordReqMinLength: 'At least 8 characters',
+      passwordReqNumber: 'At least one number',
+      passwordReqUppercase: 'At least one uppercase letter',
+      passwordReqLowercase: 'At least one lowercase letter',
+      passwordReqSpecial: 'At least one special character',
+      passwordRequirementsError:
+        'The password does not meet all requirements. Check the highlighted items and try again.',
+      resetPasswordSubmit: 'Request new password',
     },
     es: {
       username: 'CPF, pasaporte o correo electrónico',
@@ -165,8 +121,33 @@ const { getI18n, ofTypeI18n } = i18nBuilder
       doRegister: 'Solicitar registro',
       passwordConfirm: 'Confirmación de contraseña',
       doSubmit: 'Confirmar',
-      ...INFO_TRANSLATIONS.es,
-      ...RESET_PASSWORD_TRANSLATIONS.es
+      accountUpdatedTitle: 'Contraseña actualizada',
+      accountUpdatedMessage:
+        'Tu contraseña se ha actualizado con éxito. Inicia sesión nuevamente para acceder a CAJU.',
+      infoDefaultSubtitle:
+        'Revisa la información de tu cuenta antes de continuar.',
+      infoGoToLogin: 'Ir al inicio de sesión',
+      backToApplication: 'Acceder al sistema',
+      infoRedirecting: 'Redirigiendo al inicio de sesión…',
+      infoRedirectCountdown:
+        'Serás redirigido al inicio de sesión en {{seconds}} s.',
+      'requiredAction.UPDATE_PASSWORD': 'Actualizar contraseña',
+      'requiredAction.CONFIGURE_TOTP': 'Configurar autenticador (OTP)',
+      'requiredAction.VERIFY_EMAIL': 'Verificar correo electrónico',
+      'requiredAction.UPDATE_PROFILE': 'Actualizar perfil',
+      updatePasswordSubtitle:
+        'Define una nueva contraseña para CAJU. Si recuerdas tu contraseña actual, puedes volver al inicio de sesión.',
+      updatePasswordBackToLogin: 'Volver al inicio de sesión',
+      passwordToggleShow: 'Mostrar contraseña',
+      passwordToggleHide: 'Ocultar contraseña',
+      passwordReqMinLength: 'Al menos 8 caracteres',
+      passwordReqNumber: 'Al menos un número',
+      passwordReqUppercase: 'Al menos una letra mayúscula',
+      passwordReqLowercase: 'Al menos una letra minúscula',
+      passwordReqSpecial: 'Al menos un carácter especial',
+      passwordRequirementsError:
+        'La contraseña no cumple todos los requisitos. Revisa los elementos indicados e inténtalo de nuevo.',
+      resetPasswordSubmit: 'Solicitar nueva contraseña',
     },
   })
   .build();
