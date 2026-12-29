@@ -1,6 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, inject, input, signal } from '@angular/core';
-import { isPlatformBrowser } from '@angular/common';
-import { PLATFORM_ID } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, input, signal } from '@angular/core';
 import { CenaAsciiLoginComponent } from '../cena-ascii-login.component';
 import { LogosOrgaos } from './logos-orgaos';
 import { identificarAmbiente } from '../caju-ambiente';

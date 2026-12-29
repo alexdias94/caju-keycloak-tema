@@ -1,0 +1,31 @@
+<app-layout-autenticacao [clientIdAmbiente]="clientIdAmbiente()">
+  <div class="formulario">
+    <h1>{{ tituloErro() }}</h1>
+
+    @if (resumoErro(); as resumo) {
+      <div class="toast-erros" role="alert" aria-live="assertive">
+        <p [innerHTML]="resumo"></p>
+      </div>
+    }
+
+    @if (!kcContext.skipLink) {
+      @if (podeExibirBotaoAplicacao()) {
+        <a class="entrar" [href]="kcContext.client?.baseUrl">
+          <i class="fa-solid fa-globe" aria-hidden="true"></i>
+          {{ i18n.msgStr('backToApplication') }}
+        </a>
+      } @else if (urlRetornoLimpa(); as retornoHref) {
+        <a class="entrar" [href]="retornoHref">
+          <i class="fa-solid fa-globe" aria-hidden="true"></i>
+          {{ i18n.msgStr('infoGoToLogin') }}
+        </a>
+      }
+    }
+
+    <p class="rodape">
+      <a href="mailto:caju.biblioteca@stj.jus.br">
+        caju.biblioteca@stj.jus.br
+      </a>
+    </p>
+  </div>
+</app-layout-autenticacao>

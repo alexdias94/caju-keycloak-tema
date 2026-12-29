@@ -24,6 +24,7 @@ const { getI18n, ofTypeI18n } = i18nBuilder
       doRegister: 'Solicitar cadastro',
       passwordConfirm: 'Confirmação da senha',
       doSubmit: 'Confirmar',
+      doCancel: 'Cancelar',
       accountUpdatedTitle: 'Senha atualizada',
       accountUpdatedMessage:
         'Sua senha foi atualizada com sucesso. Faça login novamente para acessar a CAJU.',
@@ -31,6 +32,7 @@ const { getI18n, ofTypeI18n } = i18nBuilder
         'Confira as informações da sua conta antes de continuar.',
       infoGoToLogin: 'Ir para o login',
       backToApplication: 'Acessar o sistema',
+      proceedWithAction: 'Continuar',
       infoRedirecting: 'Redirecionando para a tela de login…',
       infoRedirectCountdown:
         'Você será redirecionado para a tela de login em {{seconds}}s.',
@@ -38,9 +40,12 @@ const { getI18n, ofTypeI18n } = i18nBuilder
       'requiredAction.CONFIGURE_TOTP': 'Configurar autenticador (OTP)',
       'requiredAction.VERIFY_EMAIL': 'Verificar e-mail',
       'requiredAction.UPDATE_PROFILE': 'Atualizar perfil',
+      updatePasswordTitle: 'Atualizar senha',
       updatePasswordSubtitle:
         'Defina uma nova senha para a CAJU. Se lembrar da senha atual, você pode voltar ao login.',
       updatePasswordBackToLogin: 'Voltar para o login',
+      updatePasswordMessage: 'Você precisa alterar a sua senha.',
+      passwordNew: 'Nova senha',
       passwordToggleShow: 'Mostrar senha',
       passwordToggleHide: 'Ocultar senha',
       passwordReqMinLength: 'No mínimo 8 caracteres',
@@ -51,6 +56,11 @@ const { getI18n, ofTypeI18n } = i18nBuilder
       passwordRequirementsError:
         'A senha não atende a todos os requisitos. Confira os itens indicados e tente novamente.',
       resetPasswordSubmit: 'Solicitar nova senha',
+      errorTitle: 'Não foi possível concluir a solicitação',
+      errorDefaultMessage:
+        'Ocorreu um erro inesperado durante a autenticação. Tente novamente ou acesse o sistema.',
+      expiredActionMessage:
+        'Ação expirada. Solicite um novo link para redefinir sua senha.',
     },
     en: {
       username: 'CPF, passport, or email',
@@ -72,6 +82,7 @@ const { getI18n, ofTypeI18n } = i18nBuilder
       doRegister: 'Request registration',
       passwordConfirm: 'Password confirmation',
       doSubmit: 'Confirm',
+      doCancel: 'Cancel',
       accountUpdatedTitle: 'Password updated',
       accountUpdatedMessage:
         'Your password has been updated successfully. Please sign in again to access CAJU.',
@@ -79,6 +90,7 @@ const { getI18n, ofTypeI18n } = i18nBuilder
         'Review your account information before continuing.',
       infoGoToLogin: 'Go to sign in',
       backToApplication: 'Access the system',
+      proceedWithAction: 'Continue',
       infoRedirecting: 'Redirecting to sign in…',
       infoRedirectCountdown:
         'You will be redirected to sign in in {{seconds}}s.',
@@ -86,9 +98,12 @@ const { getI18n, ofTypeI18n } = i18nBuilder
       'requiredAction.CONFIGURE_TOTP': 'Configure authenticator (OTP)',
       'requiredAction.VERIFY_EMAIL': 'Verify email',
       'requiredAction.UPDATE_PROFILE': 'Update profile',
+      updatePasswordTitle: 'Update password',
       updatePasswordSubtitle:
         'Set a new password for CAJU. If you remember your current password, you can return to sign in.',
       updatePasswordBackToLogin: 'Back to sign in',
+      updatePasswordMessage: 'You need to change your password.',
+      passwordNew: 'New password',
       passwordToggleShow: 'Show password',
       passwordToggleHide: 'Hide password',
       passwordReqMinLength: 'At least 8 characters',
@@ -99,6 +114,11 @@ const { getI18n, ofTypeI18n } = i18nBuilder
       passwordRequirementsError:
         'The password does not meet all requirements. Check the highlighted items and try again.',
       resetPasswordSubmit: 'Request new password',
+      errorTitle: 'Unable to complete the request',
+      errorDefaultMessage:
+        'An unexpected error occurred during authentication. Please try again or access the system.',
+      expiredActionMessage:
+        'Action expired. Request a new link to reset your password.',
     },
     es: {
       username: 'CPF, pasaporte o correo electrónico',
@@ -121,6 +141,7 @@ const { getI18n, ofTypeI18n } = i18nBuilder
       doRegister: 'Solicitar registro',
       passwordConfirm: 'Confirmación de contraseña',
       doSubmit: 'Confirmar',
+      doCancel: 'Cancelar',
       accountUpdatedTitle: 'Contraseña actualizada',
       accountUpdatedMessage:
         'Tu contraseña se ha actualizado con éxito. Inicia sesión nuevamente para acceder a CAJU.',
@@ -128,6 +149,7 @@ const { getI18n, ofTypeI18n } = i18nBuilder
         'Revisa la información de tu cuenta antes de continuar.',
       infoGoToLogin: 'Ir al inicio de sesión',
       backToApplication: 'Acceder al sistema',
+      proceedWithAction: 'Continuar',
       infoRedirecting: 'Redirigiendo al inicio de sesión…',
       infoRedirectCountdown:
         'Serás redirigido al inicio de sesión en {{seconds}} s.',
@@ -135,9 +157,12 @@ const { getI18n, ofTypeI18n } = i18nBuilder
       'requiredAction.CONFIGURE_TOTP': 'Configurar autenticador (OTP)',
       'requiredAction.VERIFY_EMAIL': 'Verificar correo electrónico',
       'requiredAction.UPDATE_PROFILE': 'Actualizar perfil',
+      updatePasswordTitle: 'Actualizar contraseña',
       updatePasswordSubtitle:
         'Define una nueva contraseña para CAJU. Si recuerdas tu contraseña actual, puedes volver al inicio de sesión.',
       updatePasswordBackToLogin: 'Volver al inicio de sesión',
+      updatePasswordMessage: 'Debes cambiar tu contraseña.',
+      passwordNew: 'Nueva contraseña',
       passwordToggleShow: 'Mostrar contraseña',
       passwordToggleHide: 'Ocultar contraseña',
       passwordReqMinLength: 'Al menos 8 caracteres',
@@ -148,6 +173,11 @@ const { getI18n, ofTypeI18n } = i18nBuilder
       passwordRequirementsError:
         'La contraseña no cumple todos los requisitos. Revisa los elementos indicados e inténtalo de nuevo.',
       resetPasswordSubmit: 'Solicitar nueva contraseña',
+      errorTitle: 'No se pudo completar la solicitud',
+      errorDefaultMessage:
+        'Ocurrió un error inesperado durante la autenticación. Inténtalo de nuevo o accede al sistema.',
+      expiredActionMessage:
+        'Acción caducada. Solicita un nuevo enlace para restablecer tu contraseña.',
     },
   })
   .build();

@@ -1,47 +1,53 @@
-<app-layout-autenticacao [clientIdAmbiente]="kcContext.client?.clientId">
-    <div class="formulario">
-        <h1>{{ tituloInfo() }}</h1>
+<app-layout-autenticacao [clientIdAmbiente]="clientIdAmbiente()">
+  <div class="formulario">
+    <h1>{{ tituloInfo() }}</h1>
 
-        @if (resumoMensagem(); as resumo) {
-        <div class="mensagem" [class.mensagem--sucesso]="tipoMensagem() === 'success'"
-            [class.mensagem--erro]="tipoMensagem() === 'error'" [class.mensagem--aviso]="tipoMensagem() === 'warning'"
-            [attr.role]="tipoMensagem() === 'error' ? 'alert' : 'status'"
-            [attr.aria-live]="tipoMensagem() === 'error' ? 'assertive' : 'polite'">
-            {{ resumo }}
-        </div>
+    @if (resumoMensagem(); as resumo) {
+      <div
+        class="mensagem"
+        [class.mensagem--sucesso]="tipoMensagem() === 'success'"
+        [class.mensagem--erro]="tipoMensagem() === 'error'"
+        [class.mensagem--aviso]="tipoMensagem() === 'warning'"
+        [attr.role]="tipoMensagem() === 'error' ? 'alert' : 'status'"
+        [attr.aria-live]="tipoMensagem() === 'error' ? 'assertive' : 'polite'"
+        [innerHTML]="resumo"
+      ></div>
+    }
+
+    @if (acoesRequeridas().length > 0) {
+      <ol class="acoes-requeridas">
+        @for (acao of acoesRequeridas(); track acao.codigo) {
+          <li>{{ acao.rotulo }}</li>
         }
+      </ol>
+    }
 
-        @if (acoesRequeridas().length > 0) {
-        <ol class="acoes-requeridas">
-            @for (acao of acoesRequeridas(); track acao.codigo) {
-            <li>{{ acao.rotulo }}</li>
-            }
-        </ol>
-        }
+    @if (ehSucessoAtualizacao() && urlDestino()) {
+      <p class="apoio-redirecionamento" role="status" aria-live="polite">
+        {{ textoContagem() }}
+      </p>
+    }
 
-        @if (ehSucessoAtualizacao() && urlDestino()) {
-        <p class="apoio-redirecionamento" role="status" aria-live="polite">
-            {{ textoContagem() }}
-        </p>
-        }
+    @if (urlDestino(); as destino) {
+      <div class="acoes-formulario">
+        <a
+          class="entrar link-botao"
+          [href]="destino"
+          [attr.aria-disabled]="redirecionamentoAgendado() ? 'true' : null"
+          (click)="navegarAgora($event, destino)"
+        >
+          @if (!redirecionamentoAgendado()) {
+            <i class="fa-solid fa-globe" aria-hidden="true"></i>
+          }
+          <span>{{ rotuloBotao() }}</span>
+        </a>
+      </div>
+    }
 
-        @if (urlDestino(); as destino) {
-        <div class="acoes-formulario">
-            <a class="entrar link-botao" [href]="destino"
-                [attr.aria-disabled]="redirecionamentoAgendado() ? 'true' : null"
-                (click)="navegarAgora($event, destino)">
-                @if (!redirecionamentoAgendado()) {
-                <i class="fa-solid fa-globe" aria-hidden="true"></i>
-                }
-                <span>{{ rotuloBotao() }}</span>
-            </a>
-        </div>
-        }
-
-        <p class="rodape">
-            <a href="mailto:caju.biblioteca@stj.jus.br">
-                caju.biblioteca@stj.jus.br
-            </a>
-        </p>
-    </div>
+    <p class="rodape">
+      <a href="mailto:caju.biblioteca@stj.jus.br">
+        caju.biblioteca@stj.jus.br
+      </a>
+    </p>
+  </div>
 </app-layout-autenticacao>

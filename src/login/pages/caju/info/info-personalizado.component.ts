@@ -1,197 +1,343 @@
 import {
-    ChangeDetectionStrategy,
-    Component,
-    DestroyRef,
-    computed,
-    inject,
-    signal,
-    type OnInit,
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  DestroyRef,
+  effect,
+  inject,
+  signal,
 } from '@angular/core';
-import { CajuLayoutComponent } from '../../../shared/layout-component/caju-layout.component';
-import type { I18n } from '../../../i18n';
 import { KC_LOGIN_CONTEXT } from '@keycloakify/angular/login/tokens/kc-context';
 import { LOGIN_I18N } from '@keycloakify/angular/login/tokens/i18n';
+import { CajuLayoutComponent } from '../../../shared/layout-component/caju-layout.component';
+import type { KcContext } from '../../../KcContext';
+import type { I18n } from '../../../i18n';
 
-interface KcMessage {
-    summary?: string;
-    type?: 'success' | 'error' | 'warning' | 'info' | string;
+type InfoKcContext = Extract<KcContext, { pageId: 'info.ftl' }>;
+type TipoMensagemInfo = 'success' | 'warning' | 'error' | 'info';
+
+export interface AcaoRequeridaItem {
+  codigo: string;
+  rotulo: string;
 }
-
-interface KcInfoContext {
-    client?: {
-        clientId?: string;
-        baseUrl?: string;
-    };
-    locale?: {
-        currentLanguageTag?: string;
-    };
-    message?: KcMessage;
-    messageHeader?: string;
-    requiredActions?: string[];
-    skipLink?: boolean;
-    pageRedirectUri?: string;
-    actionUri?: string;
-    url?: {
-        loginUrl?: string;
-    };
-}
-
-const FALLBACK_ACOES_REQUERIDAS: Record<string, string> = {
-    UPDATE_PASSWORD: 'requiredAction.UPDATE_PASSWORD',
-    CONFIGURE_TOTP: 'requiredAction.CONFIGURE_TOTP',
-    VERIFY_EMAIL: 'requiredAction.VERIFY_EMAIL',
-    UPDATE_PROFILE: 'requiredAction.UPDATE_PROFILE',
-};
 
 @Component({
-    selector: 'app-info-personalizado',
-    standalone: true,
-    imports: [CajuLayoutComponent],
-    changeDetection: ChangeDetectionStrategy.OnPush,
-    templateUrl: './info-personalizado.component.html',
-    styleUrl: './info-personalizado.component.scss',
+  selector: 'app-info-personalizado',
+  standalone: true,
+  imports: [CajuLayoutComponent],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  templateUrl: './info-personalizado.component.html',
+  styleUrl: './info-personalizado.component.scss',
 })
-export class InfoPersonalizadoComponent implements OnInit {
-    private readonly destroyRef = inject(DestroyRef);
+export class InfoPersonalizadoComponent {
+  readonly kcContext = inject<InfoKcContext>(KC_LOGIN_CONTEXT);
+  protected readonly i18n = inject<I18n>(LOGIN_I18N);
+  private readonly destroyRef = inject(DestroyRef);
 
-    protected readonly kcContext = inject(KC_LOGIN_CONTEXT) as KcInfoContext;
-    protected readonly i18n = inject<I18n>(LOGIN_I18N);
+  readonly redirecionamentoAgendado = signal(false);
+  readonly segundosRestantes = signal(0);
 
-    protected readonly redirecionamentoAgendado = signal(false);
-    protected readonly segundosRestantes = signal(3);
+  readonly clientIdAmbiente = computed(() => {
+    const client = this.kcContext.client as { clientId?: string } | undefined;
+    return client?.clientId;
+  });
 
-    protected readonly tipoMensagem = computed<
-        'success' | 'error' | 'warning' | 'info'
-    >(() => {
-        const tipo = this.kcContext.message?.type;
-        if (tipo === 'success' || tipo === 'error' || tipo === 'warning') {
-            return tipo;
-        }
-        return 'info';
-    });
+  readonly tipoMensagem = computed<TipoMensagemInfo>(() => {
+    const tipo = this.kcContext.message?.type;
+    if (
+      tipo === 'success' ||
+      tipo === 'warning' ||
+      tipo === 'error' ||
+      tipo === 'info'
+    ) {
+      return tipo;
+    }
+    return 'info';
+  });
 
-    protected readonly ehSucessoAtualizacao = computed(
-        () =>
-            this.tipoMensagem() === 'success' &&
-            (this.kcContext.messageHeader === 'accountUpdatedTitle' ||
-                Boolean(this.kcContext.url?.loginUrl)),
+  readonly resumoMensagem = computed(
+    () => this.kcContext.message?.summary?.trim() || '',
+  );
+
+  readonly ehErroOuExpiracao = computed(() => {
+    const tipo = this.tipoMensagem();
+    if (tipo === 'error' || tipo === 'warning') {
+      return true;
+    }
+
+    const texto =
+      `${this.kcContext.messageHeader ?? ''} ${this.resumoMensagem()}`.toLowerCase();
+
+    return (
+      texto.includes('expir') ||
+      texto.includes('expired') ||
+      texto.includes('cookie') ||
+      texto.includes('restart')
     );
+  });
 
-    protected readonly tituloInfo = computed(() => {
-        const header = this.kcContext.messageHeader?.trim();
-        if (header) {
-            const traduzido = this.traduzir(header);
-            if (traduzido && traduzido !== header) {
-                return traduzido;
-            }
-            return this.traduzir('accountUpdatedTitle');
-        }
-        return this.kcContext.message?.summary ?? this.traduzir('accountUpdatedTitle');
-    });
+  readonly fluxoSenhaOuRequiredAction = computed(() => {
+    const href = typeof window !== 'undefined' ? window.location.href : '';
+    const loginAction = this.kcContext.url?.loginAction ?? '';
+    const combined = `${href} ${loginAction}`.toLowerCase();
 
-    protected readonly resumoMensagem = computed(() => {
-        const resumo = this.kcContext.message?.summary?.trim();
-        return resumo ? resumo : null;
-    });
+    const porUrl =
+      combined.includes('required-action') ||
+      combined.includes('execution=update_password') ||
+      combined.includes('action-token');
 
-    protected readonly subtituloInfo = computed(() =>
-        this.ehSucessoAtualizacao()
-            ? this.traduzir('infoPasswordUpdatedSubtitle')
-            : this.traduzir('infoDefaultSubtitle'),
+    const summary = this.resumoMensagem().toLowerCase();
+    const header = (this.kcContext.messageHeader ?? '').toLowerCase();
+
+    const porMensagem =
+      summary.includes('senha atualizada') ||
+      summary.includes('password has been updated') ||
+      summary.includes('contraseña se ha actualizado') ||
+      header.includes('accountupdated');
+
+    return (
+      porUrl ||
+      porMensagem ||
+      Boolean(this.kcContext.requiredActions?.length)
     );
+  });
 
-    protected readonly acoesRequeridas = computed(() =>
-        (this.kcContext.requiredActions ?? []).map((codigo) => {
-            const chave = FALLBACK_ACOES_REQUERIDAS[codigo] ?? `requiredAction.${codigo}`;
-            const traduzido = this.traduzir(chave);
-            return {
-                codigo,
-                rotulo: traduzido && traduzido !== chave ? traduzido : codigo,
-            };
-        }),
-    );
+  readonly ehSucessoAtualizacao = computed(
+    () =>
+      !this.ehErroOuExpiracao() &&
+      this.tipoMensagem() === 'success' &&
+      !this.fluxoSenhaOuRequiredAction(),
+  );
 
-    protected readonly urlDestino = computed<string | null>(() => {
-        if (this.kcContext.skipLink) {
-            return null;
-        }
+  readonly acoesRequeridas = computed<AcaoRequeridaItem[]>(() => {
+    const acoes = this.kcContext.requiredActions ?? [];
+    return acoes.map((codigo) => {
+      const chave = `requiredAction.${codigo}`;
+      const traduzido = this.traduzirChave(chave);
+      return {
+        codigo,
+        rotulo: traduzido && traduzido !== chave ? traduzido : codigo,
+      };
+    });
+  });
 
-        if (this.ehSucessoAtualizacao() && this.kcContext.url?.loginUrl) {
-            return this.kcContext.url.loginUrl;
-        }
+  readonly tituloInfo = computed(() => {
+    if (this.ehSucessoAtualizacao()) {
+      return this.traduzirChave('accountUpdatedTitle');
+    }
 
-        return (
-            this.kcContext.pageRedirectUri ??
-            this.kcContext.actionUri ??
-            this.kcContext.url?.loginUrl ??
-            this.kcContext.client?.baseUrl ??
-            null
+    const header = this.kcContext.messageHeader?.trim();
+    if (header) {
+      return this.traduzirChave(header);
+    }
+
+    return this.resumoMensagem() || this.traduzirChave('infoDefaultSubtitle');
+  });
+
+  readonly urlDestino = computed<string | null>(() => {
+    if (this.kcContext.skipLink) {
+      return null;
+    }
+
+    if (this.kcContext.pageRedirectUri?.trim()) {
+      return this.sanitizarUrl(this.kcContext.pageRedirectUri.trim());
+    }
+
+    if (this.kcContext.actionUri?.trim()) {
+      return this.sanitizarUrl(this.kcContext.actionUri.trim());
+    }
+
+    if (this.ehErroOuExpiracao() || this.fluxoSenhaOuRequiredAction()) {
+      const loginLimpa = this.urlLoginLimpa();
+      if (loginLimpa) {
+        return this.sanitizarUrl(loginLimpa);
+      }
+    }
+
+    const clientBaseUrl = (
+      this.kcContext.client as { baseUrl?: string } | undefined
+    )?.baseUrl?.trim();
+    if (clientBaseUrl) {
+      return this.sanitizarUrl(clientBaseUrl);
+    }
+
+    return null;
+  });
+
+  readonly rotuloBotao = computed(() => {
+    if (this.kcContext.pageRedirectUri?.trim()) {
+      return this.traduzirChave('backToApplication');
+    }
+
+    if (this.kcContext.actionUri?.trim()) {
+      return this.traduzirChaveSafe('proceedWithAction', 'doContinue');
+    }
+
+    if (this.ehErroOuExpiracao() || this.fluxoSenhaOuRequiredAction()) {
+      return this.traduzirChave('infoGoToLogin');
+    }
+
+    return this.traduzirChave('backToApplication');
+  });
+
+  readonly textoContagem = computed(() =>
+    this.traduzirChave('infoRedirectCountdown').replace(
+      '{{seconds}}',
+      String(this.segundosRestantes()),
+    ),
+  );
+
+  private readonly urlLoginLimpa = computed<string | null>(() => {
+    const origemHref =
+      this.kcContext.url?.loginUrl ||
+      (typeof window !== 'undefined' ? window.location.href : '');
+
+    try {
+      const parsed = new URL(origemHref);
+      const matchRealm = parsed.pathname.match(/\/realms\/([^/]+)/);
+
+      if (matchRealm?.[1]) {
+        const realm = matchRealm[1];
+        const authUrl = new URL(
+          `/realms/${realm}/protocol/openid-connect/auth`,
+          parsed.origin,
         );
+
+        const client = this.kcContext.client as
+          | { clientId?: string; baseUrl?: string }
+          | undefined;
+        const clientId =
+          client?.clientId || parsed.searchParams.get('client_id');
+        if (clientId) {
+          authUrl.searchParams.set('client_id', clientId);
+        }
+
+        const redirectUri =
+          this.kcContext.pageRedirectUri ||
+          client?.baseUrl ||
+          parsed.searchParams.get('redirect_uri');
+        if (redirectUri) {
+          authUrl.searchParams.set('redirect_uri', redirectUri);
+        }
+
+        authUrl.searchParams.set('response_type', 'code');
+        return authUrl.toString();
+      }
+    } catch {
+      // Fallback seguro caso a URL não seja analisável
+    }
+
+    const client = this.kcContext.client as
+      | { baseUrl?: string }
+      | undefined;
+    return client?.baseUrl || this.kcContext.url?.loginUrl || null;
+  });
+
+  constructor() {
+    effect((onCleanup) => {
+      const destino = this.urlDestino();
+      const podeRedirecionar = this.ehSucessoAtualizacao() && Boolean(destino);
+
+      this.redirecionamentoAgendado.set(false);
+      this.segundosRestantes.set(0);
+
+      if (!podeRedirecionar || !destino) {
+        return;
+      }
+
+      let restante = 3;
+      this.redirecionamentoAgendado.set(true);
+      this.segundosRestantes.set(restante);
+
+      const intervalId = setInterval(() => {
+        restante -= 1;
+        if (restante <= 0) {
+          clearInterval(intervalId);
+          this.segundosRestantes.set(0);
+          window.location.assign(destino);
+          return;
+        }
+        this.segundosRestantes.set(restante);
+      }, 1000);
+
+      onCleanup(() => {
+        clearInterval(intervalId);
+        this.redirecionamentoAgendado.set(false);
+      });
     });
 
-    protected readonly rotuloBotao = computed(() => {
-        if (this.redirecionamentoAgendado()) {
-            return this.traduzir('infoRedirecting');
-        }
-        if (this.ehSucessoAtualizacao()) {
-            return this.traduzir('infoGoToLogin');
-        }
-        if (this.kcContext.pageRedirectUri || this.kcContext.client?.baseUrl) {
-            return this.traduzir('backToApplication');
-        }
-        return this.traduzir('proceedWithAction');
+    this.destroyRef.onDestroy(() => {
+      this.redirecionamentoAgendado.set(false);
     });
+  }
 
-    protected readonly textoContagem = computed(() => {
-        if (this.redirecionamentoAgendado()) {
-            return this.traduzir('infoRedirecting');
-        }
-        return this.traduzir('infoRedirectCountdown').replace(
-            '{{seconds}}',
-            String(this.segundosRestantes()),
-        );
-    });
-
-    ngOnInit(): void {
-        const destino = this.urlDestino();
-        if (!this.ehSucessoAtualizacao() || !destino) {
-            return;
-        }
-
-        const intervaloId = window.setInterval(() => {
-            const proximo = this.segundosRestantes() - 1;
-            if (proximo <= 0) {
-                window.clearInterval(intervaloId);
-                this.redirecionarPara(destino);
-                return;
-            }
-            this.segundosRestantes.set(proximo);
-        }, 1000);
-
-        this.destroyRef.onDestroy(() => {
-            window.clearInterval(intervaloId);
-        });
+  navegarAgora(event: MouseEvent, destino: string): void {
+    const urlSegura = this.sanitizarUrl(destino);
+    if (!urlSegura) {
+      event.preventDefault();
+      return;
     }
 
-    protected navegarAgora(event: MouseEvent, destino: string): void {
-        event.preventDefault();
-        this.redirecionarPara(destino);
+    if (this.redirecionamentoAgendado()) {
+      event.preventDefault();
+      window.location.assign(urlSegura);
+    }
+  }
+
+  private sanitizarUrl(url: string): string | null {
+    const trimmed = url.trim();
+    if (!trimmed) {
+      return null;
     }
 
-    private redirecionarPara(destino: string): void {
-        if (this.redirecionamentoAgendado()) {
-            return;
-        }
-        this.redirecionamentoAgendado.set(true);
-        window.location.assign(destino);
+    if (trimmed.startsWith('/')) {
+      return trimmed;
     }
 
-    private traduzir(chave: string): string {
-        try {
-            const valor = this.i18n.msgStr(chave as never);
-            return typeof valor === 'string' && valor.length > 0 ? valor : chave;
-        } catch {
-            return chave;
-        }
+    try {
+      const parsed = new URL(trimmed);
+      if (parsed.protocol === 'https:' || parsed.protocol === 'http:') {
+        return parsed.toString();
+      }
+    } catch {
+      return null;
     }
+
+    return null;
+  }
+
+  private traduzirChaveSafe(primaryKey: string, fallbackKey: string): string {
+    const resolvido = this.traduzirChave(primaryKey);
+    return resolvido && resolvido !== primaryKey
+      ? resolvido
+      : this.traduzirChave(fallbackKey);
+  }
+
+  private traduzirChave(key: string): string {
+    const normalizedKey = key.trim();
+    if (!normalizedKey) {
+      return '';
+    }
+
+    const messages = (
+      this.kcContext as {
+        'x-keycloakify'?: { messages?: Record<string, string> };
+      }
+    )['x-keycloakify']?.messages;
+
+    if (messages && normalizedKey in messages) {
+      return messages[normalizedKey];
+    }
+
+    if (!/^[a-zA-Z0-9_.-]+$/.test(normalizedKey)) {
+      return normalizedKey;
+    }
+
+    try {
+      const msgStr = this.i18n.msgStr as (k: string, ...args: string[]) => string;
+      return msgStr(normalizedKey);
+    } catch {
+      return normalizedKey;
+    }
+  }
 }

@@ -40,7 +40,12 @@ export async function getKcPage(pageId: KcContext['pageId']): Promise<KcPage> {
       case 'info.ftl':
         return (
           await import('./pages/caju/info/info-personalizado.component')
-        ).InfoPersonalizadoComponent;  
+        ).InfoPersonalizadoComponent;
+
+      case 'error.ftl':
+        return (
+          await import('./pages/caju/error/erro-personalizado.component')
+        ).ErroPersonalizadoComponent;  
 
       default:
         return getDefaultPageComponent(pageId);

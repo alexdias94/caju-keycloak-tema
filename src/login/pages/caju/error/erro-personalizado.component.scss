@@ -1,0 +1,102 @@
+:host {
+  display: block;
+  width: 100%;
+  color: #18304b;
+  font-family: Arial, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+.formulario {
+  width: 100%;
+  max-width: 440px;
+  margin: auto;
+  padding: 28px 0;
+  font-size: calc(1rem * var(--escala, 1));
+
+  h1 {
+    margin: 0 0 14px;
+    font-size: 1.8em;
+  }
+}
+
+.toast-erros {
+  margin: 0 0 22px;
+  padding: 14px 16px;
+  border: 1px solid #c9a5a5;
+  border-radius: 8px;
+  color: #792d2d;
+  background: #fff1f1;
+  font-size: 0.95em;
+  line-height: 1.5;
+
+  p {
+    margin: 0;
+  }
+}
+
+.entrar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 16px;
+  border-radius: 8px;
+  color: #171717;
+  background: #d2b35f;
+  font-weight: 700;
+  text-decoration: none;
+
+  &:focus-visible {
+    outline: 3px solid #266bb1;
+    outline-offset: 2px;
+  }
+}
+
+.rodape {
+  margin-top: 24px;
+  text-align: center;
+  font-size: 0.85em;
+
+  a {
+    color: #806426;
+  }
+}
+
+:host ::ng-deep .tela-autenticacao.alto-contraste {
+  .formulario h1 {
+    color: #fff;
+  }
+
+  .toast-erros {
+    color: #fff;
+    background: #000;
+    border-color: #ffd700;
+  }
+
+  .entrar {
+    color: #000;
+    background: #ffd700;
+  }
+
+  .rodape a {
+    color: #ffd700;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .formulario,
+  .formulario *,
+  .formulario *::before,
+  .formulario *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

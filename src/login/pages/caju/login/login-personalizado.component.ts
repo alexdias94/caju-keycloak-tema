@@ -1,9 +1,10 @@
 import {
   ChangeDetectionStrategy,
   Component,
+  computed,
+  effect,
   inject,
   signal,
-  computed
 } from '@angular/core';
 import { KC_LOGIN_CONTEXT } from '@keycloakify/angular/login/tokens/kc-context';
 import type { I18n } from '@keycloakify/angular/login/i18n';
@@ -19,7 +20,9 @@ import { CajuLayoutComponent } from '../../../shared/layout-component/caju-layou
   styleUrl: './login-personalizado.component.scss',
 })
 export class LoginPersonalizadoComponent {
-  readonly kcContext = inject<Extract<KcContext, { pageId: 'login.ftl' }>>(KC_LOGIN_CONTEXT);
+  readonly kcContext = inject<Extract<KcContext, { pageId: 'login.ftl' }>>(
+    KC_LOGIN_CONTEXT,
+  );
   protected readonly i18n = inject<I18n>(LOGIN_I18N);
 
   protected readonly mostrarSenha = signal(false);
@@ -49,10 +52,16 @@ export class LoginPersonalizadoComponent {
     }
 
     const clientUrl =
-      (this.kcContext.client as { baseUrl?: string; rootUrl?: string } | undefined)
-        ?.baseUrl ||
-      (this.kcContext.client as { baseUrl?: string; rootUrl?: string } | undefined)
-        ?.rootUrl;
+      (
+        this.kcContext.client as
+          | { baseUrl?: string; rootUrl?: string }
+          | undefined
+      )?.baseUrl ||
+      (
+        this.kcContext.client as
+          | { baseUrl?: string; rootUrl?: string }
+          | undefined
+      )?.rootUrl;
 
     if (clientUrl) {
       try {
@@ -62,32 +71,47 @@ export class LoginPersonalizadoComponent {
       }
     }
 
-    return window.location.origin;
+    return '';
   });
 
   /** Retorna para a raiz do sistema CAJU. */
-  protected readonly urlVoltarInicio = computed(() => `${this.origemFrontend()}/`);
+  protected readonly urlVoltarInicio = computed(() => {
+    const origem = this.origemFrontend();
+    return origem ? `${origem}/` : null;
+  });
 
   /** Envia um parâmetro para o frontend identificar e redirecionar para /solicitar-cadastro. */
-  protected readonly urlPecaSeuCadastro = computed(
-    () => `${this.origemFrontend()}/?acao=solicitar-cadastro`,
-  );
+  protected readonly urlPecaSeuCadastro = computed(() => {
+    const origem = this.origemFrontend();
+    return origem ? `${origem}/?acao=solicitar-cadastro` : null;
+  });
+
+  readonly lembrarMePadrao = computed(() => {
+    const valor = this.kcContext.login?.rememberMe;
+    if (typeof valor === 'boolean') {
+      return valor;
+    }
+    if (valor === 'on' || valor === 'true') {
+      return true;
+    }
+    if (valor === 'off' || valor === 'false') {
+      return false;
+    }
+    return true;
+  });
+
+  constructor() {
+    effect(() => {
+      const temErro = this.temErroDeCampo();
+      const mensagem = this.kcContext.message;
+
+      if (temErro || mensagem) {
+        this.loginEnviado.set(false);
+      }
+    });
+  }
 
   protected temErroDeCampo(): boolean {
     return !!this.kcContext.messagesPerField?.existsError('username', 'password');
   }
-
-  readonly lembrarMePadrao = computed(() => {
-  const valor = this.kcContext.login?.rememberMe;
-  if (typeof valor === 'boolean') {
-    return valor;
-  }
-  if (valor === 'on' || valor === 'true') {
-    return true;
-  }
-  if (valor === 'off' || valor === 'false') {
-    return false;
-  }
-  return true;
-});
 }

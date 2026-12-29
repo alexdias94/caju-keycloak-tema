@@ -302,6 +302,33 @@ a:focus-visible {
   clip-path: inset(50%);
 }
 
+:host ::ng-deep .tela-autenticacao.alto-contraste {
+  .formulario h1,
+  .campo label,
+  .lembrar,
+  .cadastro-cta,
+  .apoio {
+    color: #fff;
+  }
+
+  .voltar-inicio,
+  .linha-senha a,
+  .rodape a {
+    color: #ffd700;
+  }
+
+  .entrar {
+    color: #000;
+    background: #ffd700;
+  }
+
+  .cadastro-botao {
+    color: #fff;
+    background: #000;
+    border-color: #ffd700;
+  }
+}
+
 @media (max-width: 900px) {
   .formulario {
     padding: 24px 0;
@@ -309,7 +336,6 @@ a:focus-visible {
 }
 
 @media (prefers-reduced-motion: reduce) {
-
   .formulario,
   .formulario *,
   .formulario *::before,
