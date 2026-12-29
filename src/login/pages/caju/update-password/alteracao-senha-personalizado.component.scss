@@ -199,27 +199,6 @@ a:focus-visible {
   }
 }
 
-/* Mantém o controle ao lado do texto e proporcional à escala da fonte. */
-:host ::ng-deep kc-logout-other-sessions label {
-  display: grid !important;
-  width: 100%;
-  grid-template-columns: 1em minmax(0, 1fr);
-  align-items: start !important;
-  column-gap: 0.6em;
-  line-height: 1.4;
-}
-
-:host ::ng-deep kc-logout-other-sessions input[type='checkbox'],
-:host ::ng-deep kc-logout-other-sessions input[type='radio'] {
-  position: static !important;
-  inset: auto !important;
-  transform: none !important;
-  inline-size: 1em;
-  block-size: 1em;
-  margin: 0.2em 0 0 !important;
-  font: inherit;
-}
-
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -231,14 +210,14 @@ a:focus-visible {
 }
 
 :host ::ng-deep .tela-autenticacao.alto-contraste .requisitos li {
-  color: #fff; // não atendido
+  color: #fff;
 
   i {
     color: #fff;
   }
 
   &.atendido {
-    color: #ffd700; // atendido
+    color: #ffd700;
 
     i {
       color: #ffd700;

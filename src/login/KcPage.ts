@@ -37,6 +37,11 @@ export async function getKcPage(pageId: KcContext['pageId']): Promise<KcPage> {
           )
         ).EmailOtpCodeComponent;
 
+      case 'info.ftl':
+        return (
+          await import('./pages/caju/info/info-personalizado.component')
+        ).InfoPersonalizadoComponent;  
+
       default:
         return getDefaultPageComponent(pageId);
     }

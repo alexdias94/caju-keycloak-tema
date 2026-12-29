@@ -1,0 +1,171 @@
+:host {
+  display: block;
+  width: 100%;
+  color: #18304b;
+  font-family: Arial, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+.formulario {
+  width: 100%;
+  max-width: 440px;
+  margin: auto;
+  padding: 28px 0;
+  font-size: calc(1rem * var(--escala, 1));
+
+  h1 {
+    margin: 0 0 8px;
+    font-size: 1.8em;
+  }
+}
+
+.apoio,
+.apoio-redirecionamento {
+  margin: 0 0 20px;
+  color: #66758a;
+  font-size: 0.9em;
+  line-height: 1.5;
+}
+
+.mensagem {
+  margin: 0 0 18px;
+  padding: 12px 14px;
+  border: 1px solid #aab4c1;
+  border-radius: 8px;
+  color: #18304b;
+  background: #f4f7fa;
+  font-size: 0.9em;
+  line-height: 1.45;
+}
+
+.mensagem--sucesso {
+  border-color: #237044;
+  color: #164b2d;
+  background: #edf9f2;
+}
+
+.mensagem--erro {
+  border-color: #c9a5a5;
+  color: #792d2d;
+  background: #fff5f5;
+}
+
+.mensagem--aviso {
+  border-color: #b5892b;
+  color: #59400d;
+  background: #fff8e6;
+}
+
+.acoes-requeridas {
+  margin: 0 0 20px;
+  padding-left: 20px;
+  color: #18304b;
+  font-size: 0.9em;
+  line-height: 1.6;
+}
+
+.acoes-formulario {
+  display: grid;
+  gap: 12px;
+}
+
+.entrar.link-botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 16px;
+  border: 0;
+  border-radius: 8px;
+  color: #171717;
+  background: #d2b35f;
+  font: inherit;
+  font-size: 1em;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+
+  i,
+  .fa-solid,
+  .fa-globe {
+    flex-shrink: 0;
+    line-height: 1;
+    margin-right: 4px;
+  }
+
+  &:hover {
+    background: #c6a64f;
+  }
+
+  &[aria-disabled='true'] {
+    cursor: wait;
+    opacity: 0.7;
+    pointer-events: none;
+  }
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid #266bb1;
+  outline-offset: 2px;
+}
+
+.rodape {
+  margin-top: 24px;
+  text-align: center;
+  font-size: 0.85em;
+
+  a {
+    color: #806426;
+  }
+}
+
+@media (max-width: 900px) {
+  .formulario {
+    padding: 24px 0;
+  }
+}
+
+:host ::ng-deep .tela-autenticacao.alto-contraste {
+  .apoio,
+  .apoio-redirecionamento,
+  .acoes-requeridas {
+    color: #fff;
+  }
+
+  .mensagem,
+  .mensagem--sucesso,
+  .mensagem--erro,
+  .mensagem--aviso {
+    color: #fff;
+    background: #000;
+    border-color: #ffd700;
+  }
+
+  .entrar.link-botao {
+    color: #000;
+    background: #ffd700;
+    gap: 10px;
+  }
+
+  .rodape a {
+    color: #ffd700;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
