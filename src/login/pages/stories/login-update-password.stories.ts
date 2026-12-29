@@ -49,7 +49,7 @@ export const WithPasswordError: Story = {
         existsError: (field: string) => field === 'password',
         get: (field: string) =>
           field === 'password' ? 'A senha não atende aos requisitos.' : '',
-      }
+      },
     },
   },
 };
@@ -97,9 +97,60 @@ export const WithAllPasswordErrors: Story = {
 export const WithServerMessage: Story = {
   globals: {
     kcContext: {
+      ...contextoBase,
       message: {
         type: 'error',
         summary: 'As senhas não coincidem.',
+      },
+    },
+  },
+};
+
+export const ObrigatoriedadeSenhaOcultaPtBr: Story = {
+  globals: {
+    kcContext: {
+      ...contextoBase,
+      locale: {
+        currentLanguageTag: 'pt-BR',
+      },
+      message: {
+        type: 'warning',
+        summary: 'Você precisa alterar a sua senha.',
+      },
+    },
+  },
+};
+
+export const ObrigatoriedadeChaveI18nPtBr: Story = {
+  globals: {
+    kcContext: {
+      ...contextoBase,
+      locale: {
+        currentLanguageTag: 'pt-BR',
+      },
+      message: {
+        type: 'info',
+        summary: 'updatePasswordMessage',
+      },
+    },
+  },
+};
+
+export const ObrigatoriedadeOcultaComErroCampoPtBr: Story = {
+  globals: {
+    kcContext: {
+      ...contextoBase,
+      locale: {
+        currentLanguageTag: 'pt-BR',
+      },
+      message: {
+        type: 'warning',
+        summary: 'Você precisa alterar a sua senha.',
+      },
+      messagesPerField: {
+        existsError: (field: string) => field === 'password-confirm',
+        get: (field: string) =>
+          field === 'password-confirm' ? 'As senhas não coincidem.' : '',
       },
     },
   },

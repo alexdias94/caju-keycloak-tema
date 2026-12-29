@@ -41,23 +41,34 @@ export class AlteracaoSenhaComponent {
     this.kcContext.messagesPerField?.existsError?.('password-confirm') ?? false,
   );
 
-  protected readonly mostrarMensagemGlobal = computed(() => {
+  readonly mostrarMensagemGlobal = computed(() => {
     const resumo = this.kcContext.message?.summary?.trim();
     if (!resumo) {
       return false;
     }
 
-    const textoObrigatoriedade = resumo.toLowerCase();
-    if (
-      textoObrigatoriedade.includes('precisa mudar a sua senha') ||
-      textoObrigatoriedade.includes('must change your password') ||
-      textoObrigatoriedade.includes('debes cambiar tu contraseña')
-    ) {
-      return false;
-    }
+    const texto = this.normalizarTexto(resumo);
+    const chaveIgnorada = this.normalizarTexto('updatePasswordMessage');
+    const traducaoIgnorada = this.normalizarTexto(
+      this.i18n.msgStr('updatePasswordMessage') ?? '',
+    );
 
-    return !this.temErroSenha() && !this.temErroConfirmacao();
+    const ehObrigatoriedade =
+      texto === chaveIgnorada ||
+      (Boolean(traducaoIgnorada) && texto === traducaoIgnorada);
+
+    return !ehObrigatoriedade;
   });
+
+  private normalizarTexto(valor: string): string {
+    return valor
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/\p{Diacritic}/gu, '')
+      .replace(/[.,!?;:]+$/g, '')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
 
   protected readonly senhaTemOitoCaracteres = computed(
     () => [...this.senhaNova()].length >= 8,
