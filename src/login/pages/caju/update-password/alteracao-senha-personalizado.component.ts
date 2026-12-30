@@ -30,8 +30,6 @@ export class AlteracaoSenhaComponent {
   protected readonly mostrarConfirmacao = signal(false);
   protected readonly envioIniciado = signal(false);
   protected readonly erroRequisitos = signal(false);
-  protected readonly altoContraste = signal(false);
-  protected readonly escalaFonte = signal(1);
 
   protected readonly temErroSenha = computed(() =>
     this.kcContext.messagesPerField?.existsError?.('password') ?? false,
@@ -41,35 +39,7 @@ export class AlteracaoSenhaComponent {
     this.kcContext.messagesPerField?.existsError?.('password-confirm') ?? false,
   );
 
-  readonly mostrarMensagemGlobal = computed(() => {
-    const resumo = this.kcContext.message?.summary?.trim();
-    if (!resumo) {
-      return false;
-    }
-
-    const texto = this.normalizarTexto(resumo);
-    const chaveIgnorada = this.normalizarTexto('updatePasswordMessage');
-    const traducaoIgnorada = this.normalizarTexto(
-      this.i18n.msgStr('updatePasswordMessage') ?? '',
-    );
-
-    const ehObrigatoriedade =
-      texto === chaveIgnorada ||
-      (Boolean(traducaoIgnorada) && texto === traducaoIgnorada);
-
-    return !ehObrigatoriedade;
-  });
-
-  private normalizarTexto(valor: string): string {
-    return valor
-      .toLowerCase()
-      .normalize('NFD')
-      .replace(/\p{Diacritic}/gu, '')
-      .replace(/[.,!?;:]+$/g, '')
-      .replace(/\s+/g, ' ')
-      .trim();
-  }
-
+  
   protected readonly senhaTemOitoCaracteres = computed(
     () => [...this.senhaNova()].length >= 8,
   );
@@ -90,13 +60,41 @@ export class AlteracaoSenhaComponent {
     /[\p{P}\p{S}]/u.test(this.senhaNova()),
   );
 
-  protected aumentarFonte(): void {
-    this.escalaFonte.update((valor) => Math.min(1.3, valor + 0.1));
-  }
+  readonly mensagensErro = computed(() => {
+    const itens: string[] = [];
 
-  protected diminuirFonte(): void {
-    this.escalaFonte.update((valor) => Math.max(0.8, valor - 0.1));
-  }
+    if (this.erroRequisitos()) {
+      itens.push((this.i18n.msgStr('passwordRequirementsError') ?? '').trim());
+    }
+
+    if (this.temErroSenha()) {
+      const erroSenha = this.kcContext.messagesPerField?.get('password')?.trim();
+      if (erroSenha) {
+        itens.push(erroSenha);
+      }
+    }
+
+    if (this.temErroConfirmacao()) {
+      const erroConfirmacao = this.kcContext.messagesPerField
+        ?.get('password-confirm')
+        ?.trim();
+      if (erroConfirmacao) {
+        itens.push(erroConfirmacao);
+      }
+    }
+
+    const vistos = new Set<string>();
+    return itens.filter((msg) => {
+      const chave = this.normalizarTexto(msg);
+      if (!chave || vistos.has(chave)) {
+        return false;
+      }
+      vistos.add(chave);
+      return true;
+    });
+  });
+
+  readonly temErrosVisiveis = computed(() => this.mensagensErro().length > 0);
 
   protected atualizarSenha(evento: Event): void {
     this.senhaNova.set((evento.target as HTMLInputElement).value);
@@ -125,5 +123,15 @@ export class AlteracaoSenhaComponent {
       this.senhaTemMinuscula() &&
       this.senhaTemEspecial()
     );
+  }
+
+  private normalizarTexto(valor: string): string {
+    return valor
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/\p{Diacritic}/gu, '')
+      .replace(/[.,!?;:]+$/g, '')
+      .replace(/\s+/g, ' ')
+      .trim();
   }
 }

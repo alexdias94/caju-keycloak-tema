@@ -39,22 +39,42 @@ type StoryContextLike = {
   globals: Record<string, any>;
 };
 
-export const decorators = (_: unknown, context: StoryContextLike) => ({
-  applicationConfig: {
-    providers: [
-      provideKeycloakifyAngular({
-        doMakeUserConfirmPassword: doMakeUserConfirmPassword,
-        doUseDefaultCss: doUseDefaultCss,
-        classes: classes,
-        kcContext: getKcContextMock({
-          pageId: context.globals['pageId'],
-          overrides: context.globals['kcContext'],
+export const decorators = (_: unknown, context: StoryContextLike) => {
+  const storyKcContext = context.globals['kcContext'] ?? {};
+  const kcContext = getKcContextMock({
+    pageId: context.globals['pageId'],
+    overrides: storyKcContext,
+  });
+
+  // Garante que mocks de locale/realm da story não sejam perdidos no Storybook
+  const mergedKcContext = {
+    ...kcContext,
+    realm: {
+      ...kcContext.realm,
+      ...(storyKcContext.realm ?? {}),
+    },
+    locale: storyKcContext.locale?.supported?.length
+      ? {
+          ...kcContext.locale,
+          ...storyKcContext.locale,
+        }
+      : kcContext.locale,
+  };
+
+  return {
+    applicationConfig: {
+      providers: [
+        provideKeycloakifyAngular({
+          doMakeUserConfirmPassword: doMakeUserConfirmPassword,
+          doUseDefaultCss: doUseDefaultCss,
+          classes: classes,
+          kcContext: mergedKcContext,
+          getI18n: getI18n,
         }),
-        getI18n: getI18n,
-      }),
-    ],
-  },
-});
+      ],
+    },
+  };
+};
 
 @Component({
   selector: 'kc-page-story',

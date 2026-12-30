@@ -22,9 +22,21 @@
       @if (ambiente(); as ambienteAtual) {
       <span class="indicador-ambiente" role="status" [attr.aria-label]="'Ambiente: ' + ambienteAtual.rotulo">
         <span class="indicador-ponto" aria-hidden="true"></span>
-        <span>Ambiente:</span>
         <strong>{{ ambienteAtual.rotulo }}</strong>
       </span>
+      }
+
+      @if (idiomasDisponiveis().length > 1) {
+      <label class="seletor-idioma">
+        <span class="sr-only">Idioma</span>
+        <select aria-label="Selecionar idioma" [value]="idiomaAtual()" (change)="trocarIdioma($event)">
+          @for (idioma of idiomasDisponiveis(); track idioma.url ?? idioma.languageTag) {
+          <option [value]="idioma.url" [selected]="idioma.url === idiomaAtual()">
+            {{ idioma.label }}
+          </option>
+          }
+        </select>
+      </label>
       }
 
       <button type="button" [attr.aria-pressed]="altoContraste()" (click)="alternarAltoContraste()">
@@ -38,15 +50,15 @@
         {{ vlibrasCarregando() ? 'Carregando VLibras…' : 'VLibras' }}
       </button>
 
-      <button type="button" aria-label="Aumentar texto" (click)="aumentarFonte()">
-        A
-        <i class="fa-solid fa-plus"></i>
-      </button>
+      <div class="pilula-fonte" role="group" aria-label="Tamanho do texto">
+        <button type="button" aria-label="Aumentar texto" (click)="aumentarFonte()">
+          A<i class="fa-solid fa-plus" aria-hidden="true"></i>
+        </button>
 
-      <button type="button" aria-label="Diminuir texto" (click)="diminuirFonte()">
-        A
-        <i class="fa-solid fa-minus"></i>
-      </button>
+        <button type="button" aria-label="Diminuir texto" (click)="diminuirFonte()">
+          A<i class="fa-solid fa-minus" aria-hidden="true"></i>
+        </button>
+      </div>
 
       <a href="mailto:caju.biblioteca@stj.jus.br">Acessibilidade</a>
     </nav>

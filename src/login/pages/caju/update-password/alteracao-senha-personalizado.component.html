@@ -23,7 +23,7 @@
             autofocus
             [attr.aria-invalid]="temErroSenha() ? 'true' : null"
             [attr.aria-describedby]="
-              temErroSenha() || erroRequisitos() || mostrarMensagemGlobal()
+              temErrosVisiveis()
                 ? 'requisitos-senha erros-formulario'
                 : 'requisitos-senha'
             "
@@ -111,9 +111,7 @@
             autocomplete="new-password"
             [attr.aria-invalid]="temErroConfirmacao() ? 'true' : null"
             [attr.aria-describedby]="
-              temErroConfirmacao() || mostrarMensagemGlobal()
-                ? 'erros-formulario'
-                : null
+              temErrosVisiveis() ? 'erros-formulario' : null
             "
           />
           <button
@@ -138,24 +136,15 @@
         </div>
       </div>
 
-      @if (mostrarMensagemGlobal() || erroRequisitos() || temErroSenha() || temErroConfirmacao()) {
+      @if (temErrosVisiveis()) {
         <div
           id="erros-formulario"
           class="toast-erros"
           role="alert"
           aria-live="assertive"
         >
-          @if (mostrarMensagemGlobal() && kcContext.message?.summary; as resumo) {
-            <p>{{ resumo }}</p>
-          }
-          @if (erroRequisitos()) {
-            <p>{{ i18n.msgStr('passwordRequirementsError') }}</p>
-          }
-          @if (temErroSenha()) {
-            <p>{{ kcContext.messagesPerField.get('password') }}</p>
-          }
-          @if (temErroConfirmacao()) {
-            <p>{{ kcContext.messagesPerField.get('password-confirm') }}</p>
+          @for (erro of mensagensErro(); track erro) {
+            <p>{{ erro }}</p>
           }
         </div>
       }

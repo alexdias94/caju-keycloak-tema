@@ -5,6 +5,9 @@ const { getI18n, ofTypeI18n } = i18nBuilder
   .withThemeName<ThemeName>()
   .withCustomTranslations({
     'pt-BR': {
+      'locale_pt-BR': 'Português (Brasil)',
+      'locale_en': 'Inglês',
+      'locale_es': 'Espanhol',
       username: 'CPF, passaporte ou e-mail',
       usernameOrEmail: 'CPF, e-mail ou nickname',
       email: 'CPF, passaporte ou e-mail',
@@ -44,7 +47,6 @@ const { getI18n, ofTypeI18n } = i18nBuilder
       updatePasswordSubtitle:
         'Defina uma nova senha para a CAJU. Se lembrar da senha atual, você pode voltar ao login.',
       updatePasswordBackToLogin: 'Voltar para o login',
-      updatePasswordMessage: 'Você precisa alterar a sua senha.',
       passwordNew: 'Nova senha',
       passwordToggleShow: 'Mostrar senha',
       passwordToggleHide: 'Ocultar senha',
@@ -63,6 +65,9 @@ const { getI18n, ofTypeI18n } = i18nBuilder
         'Ação expirada. Solicite um novo link para redefinir sua senha.',
     },
     en: {
+      'locale_pt-BR': 'Portuguese (Brazil)',
+      'locale_en': 'English',
+      'locale_es': 'Spanish',
       username: 'CPF, passport, or email',
       usernameOrEmail: 'CPF, email or nickname',
       email: 'CPF, passport, or email',
@@ -102,7 +107,6 @@ const { getI18n, ofTypeI18n } = i18nBuilder
       updatePasswordSubtitle:
         'Set a new password for CAJU. If you remember your current password, you can return to sign in.',
       updatePasswordBackToLogin: 'Back to sign in',
-      updatePasswordMessage: 'You need to change your password.',
       passwordNew: 'New password',
       passwordToggleShow: 'Show password',
       passwordToggleHide: 'Hide password',
@@ -121,6 +125,9 @@ const { getI18n, ofTypeI18n } = i18nBuilder
         'Action expired. Request a new link to reset your password.',
     },
     es: {
+      'locale_pt-BR': 'Portugués (Brasil)',
+      'locale_en': 'Inglés',
+      'locale_es': 'Español',
       username: 'CPF, pasaporte o correo electrónico',
       usernameOrEmail: 'CPF, correo electrónico o nombre de usuario',
       email: 'CPF, pasaporte o correo electrónico',
@@ -161,7 +168,6 @@ const { getI18n, ofTypeI18n } = i18nBuilder
       updatePasswordSubtitle:
         'Define una nueva contraseña para CAJU. Si recuerdas tu contraseña actual, puedes volver al inicio de sesión.',
       updatePasswordBackToLogin: 'Volver al inicio de sesión',
-      updatePasswordMessage: 'Debes cambiar tu contraseña.',
       passwordNew: 'Nueva contraseña',
       passwordToggleShow: 'Mostrar contraseña',
       passwordToggleHide: 'Ocultar contraseña',

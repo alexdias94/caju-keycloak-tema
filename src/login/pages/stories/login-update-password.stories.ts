@@ -115,7 +115,7 @@ export const ObrigatoriedadeSenhaOcultaPtBr: Story = {
       },
       message: {
         type: 'warning',
-        summary: 'Você precisa alterar a sua senha.',
+        summary: 'Você precisa mudar sua senha.',
       },
     },
   },
@@ -145,12 +145,31 @@ export const ObrigatoriedadeOcultaComErroCampoPtBr: Story = {
       },
       message: {
         type: 'warning',
-        summary: 'Você precisa alterar a sua senha.',
+        summary: 'Você precisa mudar sua senha.',
       },
       messagesPerField: {
         existsError: (field: string) => field === 'password-confirm',
         get: (field: string) =>
           field === 'password-confirm' ? 'As senhas não coincidem.' : '',
+      },
+    },
+  },
+};
+
+export const PasswordMismatchInBothFields: Story = {
+  globals: {
+    kcContext: {
+      ...contextoBase,
+      locale: {
+        currentLanguageTag: 'pt-BR',
+      },
+      messagesPerField: {
+        existsError: (field: string) =>
+          field === 'password' || field === 'password-confirm',
+        get: (field: string) =>
+          field === 'password' || field === 'password-confirm'
+            ? 'As senhas não coincidem.'
+            : '',
       },
     },
   },

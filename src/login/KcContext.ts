@@ -21,9 +21,6 @@ export type KcContextExtensionPerPage = {
       existsError: (field: string) => boolean;
       get: (field: string) => string;
     };
-    locale?: {
-      currentLanguageTag: string;
-    };
   };
 };
 
